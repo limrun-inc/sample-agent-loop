@@ -23,10 +23,10 @@ git clone https://github.com/limrun-inc/sample-agent-loop && cd sample-agent-loo
 lim xcode build . --scheme sample-agent-loop
 lim ios create --attach --reuse-if-exists --label demo=agent-loop
 
-lim ios element-tree --json
-lim ios tap-element --ax-unique-id forgotPasswordLink
-lim ios set-text "test@example.com" --ax-unique-id emailField
-lim ios tap-element --ax-unique-id sendResetButton
+lim ios ax tree --json
+lim ios ax tap --ax-unique-id forgotPasswordLink
+lim ios ax set-value "test@example.com" --ax-unique-id emailField
+lim ios ax tap --ax-unique-id sendResetButton
 lim ios screenshot ./after-submit.png
 
 lim ios app-log com.limrun.sample-agent-loop --tail 50
@@ -58,3 +58,8 @@ lim xcode test . --scheme sample-agent-loop
 ```
 
 Launches the app and checks that the sign-in screen appears.
+
+## Docs
+
+See [Automate apps on an iOS simulator](https://docs.limrun.com/ios/automate-apps) for every
+way to read the screen and drive the app.
